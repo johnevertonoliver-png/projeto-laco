@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { PetGrid, Pet } from "@/components/PetGrid";
+import { Footer } from "@/components/Footer";
 
 
 const petsExemplo: Pet[] = [
@@ -90,6 +91,65 @@ export default function HomePage() {
         </div>
         </section>
 
+        <section
+  id="como-funciona"
+  className="scroll-mt-16 w-full bg-amber-50 py-16 sm:py-24"
+>
+  <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <div className="mx-auto max-w-2xl text-center">
+      <h2 className="text-3xl font-bold tracking-tight text-gray-900">
+        Como funciona
+      </h2>
+      <p className="mt-3 text-gray-600">
+        Adotar ou ajudar um pet a encontrar um novo lar pelo Laço é simples e
+        seguro.
+      </p>
+    </div>
+
+    <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div className="rounded-2xl border border-amber-100 bg-white p-6 shadow-xs">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-900 text-sm font-bold text-white">
+          1
+        </span>
+        <h3 className="mt-4 text-xl font-bold text-gray-900">
+          Explore os pets
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+          Navegue pelos perfis disponíveis, conheça a história, o porte e a
+          personalidade de cada cão ou gato.
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-amber-100 bg-white p-6 shadow-xs">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-900 text-sm font-bold text-white">
+          2
+        </span>
+        <h3 className="mt-4 text-xl font-bold text-gray-900">
+          Crie sua conta
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+          Faça seu cadastro gratuito no Laço para demonstrar interesse em
+          adotar ou cadastrar um pet que precisa de um lar.
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-amber-100 bg-white p-6 shadow-xs">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-900 text-sm font-bold text-white">
+          3
+        </span>
+        <h3 className="mt-4 text-xl font-bold text-gray-900">
+          Crie um novo laço
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+          Combine a adoção responsável diretamente com o responsável pelo pet e
+          dê início a essa nova companhia.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Footer/>
          
       </main>
     </div>
