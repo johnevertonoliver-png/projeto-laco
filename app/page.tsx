@@ -32,7 +32,7 @@ export default function HomePage() {
 
             <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96">
               <Image
-                src="/hero-pet.jpg"
+                src="/imagem-hero.png"
                 alt="Pessoa abraçando um cachorro"
                 fill
                 priority
