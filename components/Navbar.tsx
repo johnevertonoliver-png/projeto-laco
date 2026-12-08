@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
 
 export function Navbar() {
+  const user = useAuth();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-amber-50">
 
@@ -30,10 +35,10 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="/login"
+            href={user ? "/dashboard" : "/login"}
             className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800"
           >
-            Entrar
+            {user ? "Meus Pets" : "Entrar"}
           </Link>
         </nav>
       </div>
