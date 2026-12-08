@@ -28,3 +28,11 @@ export const cadastroSchema = z.object({
 });
 
 export type CadastroFormData = z.infer<typeof cadastroSchema>;
+
+// schema do login
+export const loginSchema = z.object({
+  email: z.email("Digite um e-mail válido"),
+  senha: z.string().min(1, "Digite sua senha"),
+});
+
+export type LoginFormData = z.infer<typeof loginSchema>;
