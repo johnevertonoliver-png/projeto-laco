@@ -1,11 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginFormData } from "@/schemas/authSchema";
+import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [erroLogin, setErroLogin] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
@@ -15,9 +21,21 @@ export default function LoginPage() {
   });
 
   async function onSubmit(dados: LoginFormData) {
-    // Provisório até conectarmos com o Supabase
-    console.log("Dados validados do login:", dados);
-    alert(`Login validado para ${dados.email}!`);
+    setErroLogin(null);
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email: dados.email,
+      password: dados.senha,
+    });
+
+    if (error) {
+      setErroLogin("E-mail ou senha incorretos.");
+      return;
+    }
+
+    router.push("/dashboard");
+    router.refresh();
   }
 
   return (
@@ -38,7 +56,13 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {erroLogin && (
+          <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-3 text-center text-sm font-medium text-red-700">
+            {erroLogin}
+          </div>
+        )}
+
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
             <label
               htmlFor="email"

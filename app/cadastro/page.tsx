@@ -1,11 +1,18 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cadastroSchema, CadastroFormData } from "@/schemas/authSchema";
+import { createClient } from "@/lib/supabase/client";
+
 
 export default function CadastroPage() {
+  const router = useRouter();
+  const [erroCadastro, setErroCadastro] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
@@ -15,11 +22,30 @@ export default function CadastroPage() {
   });
 
   async function onSubmit(dados: CadastroFormData) {
-    // Por enquanto apenas exibe no console para testarmos a validação.
-    // No próximo passo conectaremos aqui com o Supabase!
-    console.log("Dados validados do cadastro:", dados);
-    alert(`Cadastro validado com sucesso para ${dados.nome}!`);
+    setErroCadastro(null);
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signUp({
+      email: dados.email,
+      password: dados.senha,
+      options: {
+        data: {
+          nome: dados.nome,
+          whatsapp: dados.whatsapp,
+        },
+      },
+    });
+
+    if (error) {
+      setErroCadastro(error.message);
+      return;
+    }
+
+    router.push("/dashboard");
+    router.refresh();
   }
+    
+  
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#FFFDF5] px-4 py-12">
@@ -39,7 +65,13 @@ export default function CadastroPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {erroCadastro && (
+          <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-3 text-center text-sm font-medium text-red-700">
+            {erroCadastro}
+          </div>
+        )}
+
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
             <label
               htmlFor="nome"
