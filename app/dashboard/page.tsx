@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { LogoutButton } from "@/components/LogoutButton";
+import { DashboardPets } from "@/components/DashboardPets";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -13,7 +14,14 @@ export default async function DashboardPage() {
     redirect("/login");
   }
 
+  const { data: meusPets } = await supabase
+    .from("pets")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
   const nomeUsuario = user.user_metadata?.nome || user.email;
+  const whatsappUsuario = user.user_metadata?.whatsapp || "";
 
   return (
     <div className="min-h-screen bg-[#FFFDF5]">
@@ -34,11 +42,10 @@ export default async function DashboardPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h1 className="text-2xl font-bold text-gray-900">Meus Pets</h1>
-        <p className="mt-1 text-sm text-gray-600">
-          Aqui você vai cadastrar, editar e gerenciar os pets publicados por
-          você.
-        </p>
+        <DashboardPets
+          petsIniciais={meusPets || []}
+          userWhatsapp={whatsappUsuario}
+        />
       </main>
     </div>
   );

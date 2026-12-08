@@ -1,44 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
-import { PetGrid, Pet } from "@/components/PetGrid";
+import { PetGrid } from "@/components/PetGrid";
 import { Footer } from "@/components/Footer";
+import { createClient } from "@/lib/supabase/server";
 
 
-const petsExemplo: Pet[] = [
-  {
-    id: 1,
-    nome: "Thor",
-    especie: "Cachorro",
-    idade: "2 anos",
-    porte: "Médio",
-    imagem: "/hero-pet.jpg",
-    descricao:
-      "Brincalhão, vacinado e muito carinhoso. Adora passear e se dá bem com crianças.",
-  },
-  {
-    id: 2,
-    nome: "Luna",
-    especie: "Gato",
-    idade: "1 ano",
-    porte: "Pequeno",
-    imagem: "/hero-pet.jpg",
-    descricao:
-      "Calma, castrada e muito companheira. Ideal para apartamentos.",
-  },
-  {
-    id: 3,
-    nome: "Bob",
-    especie: "Cachorro",
-    idade: "4 meses",
-    porte: "Grande",
-    imagem: "/hero-pet.jpg",
-    descricao:
-      "Filhote cheio de energia procurando uma família com espaço e amor para dar.",
-  },
-];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const supabase = await createClient();
+
+  const { data: pets } = await supabase
+    .from("pets")
+    .select("*")
+    .order("created_at", { ascending: false });
   return (
     <div id="inicio" className="min-h-screen flex flex-col">
       <Navbar />
@@ -87,7 +62,7 @@ export default function HomePage() {
                 Clique em um card para conhecer melhor cada animalzinho.
             </p>
             </div>
-            <PetGrid pets={petsExemplo} />
+            <PetGrid pets={pets || []} />
         </div>
         </section>
 

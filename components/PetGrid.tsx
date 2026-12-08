@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 
 export interface Pet {
   id: number;
@@ -12,6 +11,7 @@ export interface Pet {
   porte: string;
   imagem: string;
   descricao: string;
+  whatsapp?: string;
 }
 
 export function PetGrid({ pets }: { pets: Pet[] }) {
@@ -99,12 +99,16 @@ export function PetGrid({ pets }: { pets: Pet[] }) {
                   Fechar
                 </button>
 
-                <Link
-                  href="/login"
-                  className="rounded-lg bg-gray-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800"
+                <a
+                  href={`https://wa.me/55${(petSelecionado.whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(
+                    `Olá! Vi o(a) ${petSelecionado.nome} no Projeto Laço e tenho interesse em adotar.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
                 >
-                  Quero adotar
-                </Link>
+                  Adotar via WhatsApp
+                </a>
               </div>
             </div>
           </div>
