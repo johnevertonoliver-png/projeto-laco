@@ -93,7 +93,7 @@ export default function HomePage() {
 
         <section
   id="como-funciona"
-  className="scroll-mt-16 w-full bg-amber-50 py-16 sm:py-24"
+className="scroll-mt-16 w-full bg-amber-50 py-16 sm:py-24"
 >
   <div className="mx-auto max-w-6xl px-4 sm:px-6">
     <div className="mx-auto max-w-2xl text-center">
