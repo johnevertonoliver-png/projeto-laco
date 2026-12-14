@@ -1,65 +1,36 @@
-# 🐾 Laço — Plataforma de Adoção de Animais
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-> "Uma ponte digital entre o carinho de quem resgata e o desejo de quem quer adotar."
+## Getting Started
 
-O **Laço** é uma aplicação web desenvolvida para facilitar o processo de adoção responsável de animais de estimação. A plataforma centraliza anúncios de pets, permitindo que potenciais adotantes filtrem, visualizem detalhes completos e entrem em contacto direto através do WhatsApp, além de oferecer uma área dedicada para utilizadores gerirem e publicarem os seus próprios animais.
+First, run the development server:
 
----
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## Descrição das funcionalidades do projeto
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### Telas do sistema
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-#### Página Inicial / Filtros
-![Página Inicial](./src/assets/screenshots/home.png)
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-#### Painel de cadastro
-![Página de cadastro](./src/assets/screenshots/cadastro.png)
+## Learn More
 
-#### Painel de login
-![Página de login](./src/assets/screenshots/login.png)
+To learn more about Next.js, take a look at the following resources:
 
-#### Modal de Detalhes do Animal
-![Modal de Detalhes](./src/assets/screenshots/modal.png)
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-#### Painel de perfil / pets cadastrados
-![Página de perfil](./src/assets/screenshots/meusPets.png)
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-#### Modal de cadastro de pets
-![Modal de cadastro de pet](./src/assets/screenshots/petCadastro.png)
+## Deploy on Vercel
 
-#### Painel de favoritos
-![Página de favoritos](./src/assets/screenshots/favoritos.png)
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
----
-
-### Funcionalidades disponíveis
-
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| **Página inicial com filtros** | Exploração dinâmica de pets disponíveis com opções de busca e filtragem por **espécie**, **nome ou cidade** e **faixa etária**. |
-| **Modal de detalhes dinâmico** | Exibição de informações completas do animal selecionado (história, características e fotos). |
-| **Integração com o WhatsApp** | Botão direto no modal para iniciar conversa instantânea sobre a adoção. |
-| **Sistema de favoritos** | Possibilidade de guardar os pets preferidos para consulta posterior no painel de perfil. |
-| **Controlo de acesso** | Com autenticação simulada. |
-| **Painel de perfil** | Área restrita do utilizador para gerir favoritos, ver dados e navegar facilmente de volta ao início. |
-
----
-
-## Instruções de instalação
-
-### Pré-requisitos
-
-- **Git** instalado na tua máquina.
-- **Node.js** e **npm** instalados.
-- Navegador web atualizado (Chrome, Edge, Firefox, Safari).
-
-### Executar localmente
-
-1. Clone o repositório rodando `git clone https://github.com/teu-utilizador/projeto-laco.git` no terminal.
-2. Acesse a pasta do projeto com o comando `cd projeto-laco`.
-3. Instale as dependências executando `npm install`.
-4. Inicie o servidor de desenvolvimento com o comando `npm run dev`.
-5. Abra o navegador no endereço indicado pelo Vite (normalmente `http://localhost:5173/`).
-
----
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
