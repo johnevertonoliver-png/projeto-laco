@@ -1,36 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐾 Projeto Laço
 
-## Getting Started
+Plataforma web de adoção responsável que conecta cães e gatos que precisam de um lar seguro a pessoas dispostas a adotá-los. Desenvolvido como projeto prático da disciplina de **Front-end React**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Funcionalidades
+
+- **Vitrine Pública de Adoção:** Exibição responsiva de todos os pets disponíveis com modal de detalhes e contato direto via **WhatsApp** com o anunciante.
+- **Autenticação Completa:** Cadastro (com nome, e-mail, WhatsApp e senha forte), login e logout integrados ao **Supabase Auth**.
+- **Proteção de Rotas:** Controle de acesso via `proxy.ts` (Next.js) e verificação de sessão no servidor, restringindo o acesso ao `/dashboard` apenas a usuários autenticados.
+- **Gerenciamento de Pets (CRUD):** Área exclusiva (`/dashboard`) onde cada usuário pode cadastrar (com upload real de imagem), visualizar, editar e excluir apenas os seus próprios pets publicados, protegido por políticas de **Row Level Security (RLS)** no banco de dados.
+- **Validação de Formulários:** Validação rigorosa no front-end utilizando **React Hook Form**, **Zod** e expressões regulares (**RegExp**) com feedback visual imediato de erros.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Framework:** [Next.js 16 (App Router)](https://nextjs.org)
+- **Linguagem:** [TypeScript](https://typescriptlang.org)
+- **Estilização:** [Tailwind CSS](https://tailwindcss.com)
+- **Back-end, Autenticação e Storage:** [Supabase](https://supabase.com) (`@supabase/supabase-js` e `@supabase/ssr`)
+- **Formulários e Validação:** [React Hook Form](https://react-hook-form.com), [Zod](https://zod.dev) e `@hookform/resolvers`
+- **Gerência de Estado:** React `useState` e **Context API** (`AuthContext`)
+
+---
+
+## 📁 Arquitetura e Organização do Projeto
+
+```text
+projeto-laco/
+├── app/
+│   ├── cadastro/          # Página de cadastro de usuários
+│   ├── dashboard/         # Área logada protegida (CRUD de pets)
+│   ├── login/             # Página de autenticação
+│   ├── globals.css        # Estilos globais e configuração do Tailwind
+│   ├── layout.tsx         # Layout base e provedor de contexto (AuthProvider)
+│   └── page.tsx           # Página inicial (Navbar, Hero, Vitrine e Como Funciona)
+├── components/
+│   ├── DashboardPets.tsx  # Interface interativa de CRUD e upload de fotos
+│   ├── LogoutButton.tsx   # Componente de encerramento de sessão
+│   ├── Navbar.tsx         # Barra de navegação responsiva integrada ao AuthContext
+│   └── PetGrid.tsx        # Grade pública de cards e modal de detalhes com WhatsApp
+├── contexts/
+│   └── AuthContext.tsx    # Context API para compartilhamento global do usuário logado
+├── lib/
+│   └── supabase/
+│       ├── client.ts      # Cliente Supabase para Client Components
+│       └── server.ts      # Cliente Supabase para Server Components
+├── public/                # Imagens estáticas da aplicação
+├── schemas/
+│   ├── authSchema.ts      # Regras de validação (Zod + RegExp) para Login e Cadastro
+│   └── petSchema.ts       # Regras de validação (Zod + RegExp) para Cadastro/Edição de Pets
+├── proxy.ts               # Proteção e redirecionamento de rotas autenticadas
+└── .env.example           # Exemplo das variáveis de ambiente necessárias
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Como Executar o Projeto Localmente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Pré-requisitos
+- [Node.js](https://nodejs.org) (versão 18 ou superior)
+- Uma conta gratuita no [Supabase](https://supabase.com)
 
-## Learn More
+### 2. Clonar o repositório e instalar dependências
+```bash
+git clone https://github.com/johnevertonoliver-png/projeto-laco.git
+cd projeto-laco
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Configurar as variáveis de ambiente
+Crie um arquivo `.env.local` na raiz do projeto baseado no `.env.example` e preencha com as credenciais do seu projeto no Supabase:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SUPABASE_URL=sua_project_url_do_supabase
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua_publishable_key_do_supabase
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Configurar o Banco de Dados e Storage no Supabase
+No painel do seu projeto Supabase, acesse o **SQL Editor** e execute o script abaixo para criar a tabela `pets` e suas políticas de segurança (RLS):
 
-## Deploy on Vercel
+```sql
+create table public.pets (
+  id bigint generated by default as identity primary key,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  nome text not null,
+  especie text not null,
+  idade text not null,
+  porte text not null,
+  descricao text not null,
+  imagem text not null,
+  whatsapp text not null,
+  user_id uuid references auth.users not null default auth.uid()
+);
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+alter table public.pets enable row level security;
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+create policy "Qualquer pessoa pode visualizar os pets"
+  on public.pets for select using (true);
+
+create policy "Usuarios logados podem cadastrar pets"
+  on public.pets for insert with check (auth.uid() = user_id);
+
+create policy "Usuarios podem editar seus proprios pets"
+  on public.pets for update using (auth.uid() = user_id);
+
+create policy "Usuarios podem excluir seus proprios pets"
+  on public.pets for delete using (auth.uid() = user_id);
+
+grant usage on schema public to anon, authenticated;
+grant select on table public.pets to anon;
+grant all on table public.pets to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+```
+
+Em seguida, acesse **Storage**, crie um bucket público chamado **`pets-fotos`** e execute as políticas de acesso às imagens:
+
+```sql
+create policy "Imagens publicas para visualizacao"
+  on storage.objects for select using ( bucket_id = 'pets-fotos' );
+
+create policy "Usuarios logados podem enviar fotos"
+  on storage.objects for insert with check ( bucket_id = 'pets-fotos' and auth.role() = 'authenticated' );
+
+create policy "Usuarios logados podem gerenciar fotos"
+  on storage.objects for delete using ( bucket_id = 'pets-fotos' and auth.role() = 'authenticated' );
+```
+
+### 5. Iniciar o servidor de desenvolvimento
+```bash
+npm run dev
+```
+
+Acesse **[http://localhost:3000](http://localhost:3000)** no seu navegador.
+
+---
+
+## 👥 Autores
+
+Desenvolvido por **John** — Projeto 1.2 (Front-end React).
